@@ -527,7 +527,7 @@ const LEVELS = [
 const EXTRAS = [
   ["Срочно, вне очереди", "+25%"], ["Правки", "3 бесплатно, далее 25 сом"],
   ["Раскладка на лист А3", "30 сом"],
-  ["От 15 макетов", "скидка 10%"], ["От 23 макетов", "скидка 15%"]
+  ["От 15 макетов", "скидка 5%"], ["От 25 макетов", "скидка 10%"]
 ];
 const fmt = n => Math.round(n).toLocaleString("ru-RU") + " сом";
 const $ = id => document.getElementById(id);
@@ -551,7 +551,7 @@ $("level").innerHTML = LEVELS.map((l,i) => `<option value="${i}">${l.name}</opti
 $("level").value = "1";
 function calc(){
   const L = LEVELS[+$("level").value], base = L.p;
-  const disc = qty >= 23 ? 0.15 : qty >= 15 ? 0.10 : 0;
+  const disc = qty >= 25 ? 0.10 : qty >= 15 ? 0.05 : 0;
   const k = (1 - disc) * ($("urg").checked ? 1.25 : 1);
   setTotal(L.from ? "от " : "", base * qty * k);
   const parts = [`${qty} × ${L.from ? "от " : ""}${base} сом`];
